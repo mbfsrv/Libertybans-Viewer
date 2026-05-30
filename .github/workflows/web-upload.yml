@@ -13,12 +13,18 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Upload Web to FTP Server
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
         with:
           server: ${{ secrets.FTP_HOST }}
           username: ${{ secrets.FTP_USER }}
           password: ${{ secrets.FTP_PASS }}
           local-dir: "./"
           server-dir: "/public_html/made-by-free.com/ban/"
+          protocol: ftp
+          log-level: verbose
           exclude: |
             config.php
+            **/.git*
+            **/.git*/**
+            .github/**
+            README.md
